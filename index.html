@@ -1,0 +1,98 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Sportstech</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif}
+header{padding:24px 20px;border-bottom:1px solid #292929;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:25px;font-weight:900;letter-spacing:1px}
+.logo span{color:#999}
+main{padding:25px 20px;max-width:750px;margin:auto}
+h1{font-size:34px;margin-bottom:8px}
+p{color:#999;line-height:1.6}
+.section{margin-top:32px}
+.card{background:#151515;border:1px solid #292929;border-radius:14px;padding:20px;margin-top:14px}
+.card h3{margin-top:0}
+button{background:white;color:black;border:0;border-radius:9px;padding:13px 18px;font-weight:bold;font-size:15px;cursor:pointer}
+.exercise{display:flex;justify-content:space-between;border-bottom:1px solid #292929;padding:13px 0;color:#ddd}
+.exercise:last-child{border:0}
+input{background:#222;border:1px solid #444;color:white;padding:12px;border-radius:8px;width:100%;margin:8px 0}
+footer{text-align:center;color:#666;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">SPORT<span>STECH.</span></div>
+<div>TRAINING</div>
+</header>
+
+<main>
+<h1>Repousse tes limites.</h1>
+<p>Ton entraînement. Ta progression. Ton rythme.</p>
+
+<div class="section">
+<h2>Bienvenue sur Sportstech</h2>
+<div class="card">
+<h3>Ton espace sportif</h3>
+<p>Organise tes séances et suis tes entraînements facilement.</p>
+<button onclick="document.getElementById('programmes').scrollIntoView({behavior:'smooth'})">Voir les programmes</button>
+</div>
+</div>
+
+<div class="section" id="programmes">
+<h2>Programmes d'entraînement</h2>
+
+<div class="card">
+<h3>HAUT DU CORPS</h3>
+<p>Une séance pour travailler le haut du corps.</p>
+<div class="exercise"><span>Développé couché</span><span>3 × 10</span></div>
+<div class="exercise"><span>Tirage horizontal</span><span>3 × 12</span></div>
+<div class="exercise"><span>Développé épaules</span><span>3 × 10</span></div>
+<div class="exercise"><span>Curl biceps</span><span>3 × 12</span></div>
+</div>
+
+<div class="card">
+<h3>BAS DU CORPS</h3>
+<p>Une séance pour travailler les jambes.</p>
+<div class="exercise"><span>Squats</span><span>3 × 10</span></div>
+<div class="exercise"><span>Presse à cuisses</span><span>3 × 12</span></div>
+<div class="exercise"><span>Fentes</span><span>3 × 10</span></div>
+</div>
+
+<div class="card">
+<h3>CORPS COMPLET</h3>
+<p>Une séance générale pour tout le corps.</p>
+<div class="exercise"><span>Squats</span><span>3 × 10</span></div>
+<div class="exercise"><span>Pompes</span><span>3 × 10</span></div>
+<div class="exercise"><span>Tirage horizontal</span><span>3 × 12</span></div>
+</div>
+</div>
+
+<div class="section">
+<h2>Mon suivi</h2>
+<div class="card">
+<p>Note ta séance du jour :</p>
+<input id="seance" placeholder="Ex : Haut du corps">
+<button onclick="ajouter()">Enregistrer ma séance</button>
+<p id="message"></p>
+</div>
+</div>
+
+<footer>SPORTSTECH © 2026</footer>
+</main>
+
+<script>
+function ajouter(){
+const valeur=document.getElementById('seance').value.trim();
+if(!valeur){alert('Écris le nom de ta séance !');return;}
+document.getElementById('message').textContent='Séance enregistrée : '+valeur+' !';
+localStorage.setItem('derniereSeance',valeur);
+}
+</script>
+</body>
+</html>
